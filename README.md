@@ -2,7 +2,7 @@
 
 # Panda Unlocker — VPN client for Windows, macOS & Linux (Xray / sing-box)
 
-**Panda Unlocker** is a fast, native **VPN client** for Windows, macOS and Linux, built on Xray-core and sing-box: paste a **VLESS Reality**, **Hysteria2**, **Trojan** or **Clash** link and connect in one click. It sends the whole computer through a **TUN** adapter with a **kill switch**, keeps **China** sites direct and fast, and can chain a residential exit for a clean IP.
+**Panda Unlocker** is a fast, native **VPN client** for Windows, macOS and Linux, built on Xray-core and sing-box: paste a **VLESS Reality**, **Hysteria2**, **Trojan** or **Clash** link and connect in one click. It can send the whole computer through a **TUN** adapter, has a **kill switch**, keeps **China** sites direct and fast, and can chain a residential exit for a clean IP.
 
 Formerly IP Unlocker. Runs on Windows 10/11, macOS 12+ (Apple Silicon and Intel) and Linux x86-64; interface in English, Chinese and French.
 
@@ -35,7 +35,7 @@ Always the latest version:
 
 **Mac (macOS 15):** unzip, open Terminal, type `bash ` (with a space), drag the file *Installer IP Unlocker.command* into the window and press Enter (no password needed).
 
-**Linux:** double-click the `.deb` or `.rpm`, or run `bash Panda-Unlocker-Linux.run` (remove: add `--uninstall`). x86-64 only. Not available on Linux yet: firewall kill switch, Claude protection, Wi-Fi login page detection, automatic time zone.
+**Linux:** double-click the `.deb` or `.rpm`, or run `bash Panda-Unlocker-Linux.run` (remove: add `--uninstall`). x86-64 only. Not available on Linux yet: firewall kill switch, Wi-Fi login page detection, automatic time zone. Claude protection needs *Protect the whole computer*, and nothing is blocked once the app is closed.
 
 **Already installed?** Settings › Updates › Check. The app also updates itself automatically.
 
@@ -45,9 +45,9 @@ All versions: [Releases](https://github.com/Paquereauman/panda-unlocker/releases
 
 <p align="center"><img src="docs/how-it-works.svg" alt="How Panda Unlocker works: TUN router, Chinese sites direct, layer 1 VPN node, layer 2 residential exit" width="775"></p>
 
-- **Layer 1, the VPN node** — an encrypted, hard-to-detect tunnel (VLESS Reality, Hysteria2…). The app tests every node, uses the fastest one and keeps a standby node ready.
-- **Layer 2, the residential exit** (optional) — traffic leaves the VPN node through a residential / ISP proxy, so websites see an ordinary home IP instead of a datacenter IP. This is what keeps accounts such as **Claude** safe: Claude is only allowed through this 2nd IP.
-- **Kill switch** — if layer 1 stops answering, foreign traffic is blocked instead of leaking your real IP.
+- **Layer 1, the VPN node** — an encrypted tunnel (VLESS Reality, Hysteria2…). The app tests every node, uses the fastest one and keeps a standby node ready.
+- **Layer 2, the residential exit** (optional) — traffic leaves the VPN node through a residential / ISP proxy, so websites see that address instead of the one of the VPN server. With *Protect my Claude account*, Claude is only allowed through this 2nd IP. No setup can guarantee that an account is never suspended.
+- **Kill switch** — if layer 1 stops answering, foreign traffic is blocked instead of leaking your real IP (Windows: firewall rule; macOS and Linux: only while the app is running).
 - **Direct lane** — Chinese sites never enter the tunnel, so they stay as fast as without a VPN.
 
 ## ✨ Features
@@ -55,9 +55,9 @@ All versions: [Releases](https://github.com/Paquereauman/panda-unlocker/releases
 ### Connect
 
 - **One-click connect** — paste a `vless://`, `vmess://`, `trojan://`, `ss://`, `hysteria2://`, `tuic://` or `anytls://` link, or import a **Clash / Mihomo YAML subscription**.
-- **Fastest node, automatically** — every node is tested in the background; the app switches to a better one at a quiet moment and keeps a **standby node** ready for an instant switch.
+- **Fastest node, automatically** — every node is tested in the background; the app switches to a better one at a quiet moment and keeps a **standby node** ready. Dead links can be removed in one click, with undo.
 - **Whole-computer VPN (TUN mode)** or **system proxy** mode.
-- **Kill switch** (Windows, macOS) — if no server answers, foreign traffic is blocked so your real IP never leaks.
+- **Kill switch** — on Windows, a firewall rule blocks foreign traffic if the VPN drops (not when you turn it off yourself). On macOS and Linux, it is blocked only while the app is running.
 - **Game mode** — games skip the VPN; works alongside UU, Leigod and Xunyou accelerators.
 - **Share to phone** — QR code for v2rayNG, Hiddify or Streisand.
 
@@ -84,7 +84,7 @@ Engines: [Xray-core](https://github.com/XTLS/Xray-core) and [sing-box](https://g
 
 **What do I need?** A VPN server link or a Clash subscription (any provider), or the login and password of the account you were given.
 
-**Does it work in China?** Yes — it was made for it: Reality / Hysteria2 / fragmenting help connections through, and Chinese sites stay direct and fast.
+**Does it work in China?** It is made for it: Reality and Hysteria2 servers usually get through, and Chinese sites stay direct and fast. Some school or company networks block more: try another server there.
 
 **Windows SmartScreen shows a warning.** Click *More info › Run anyway*. The app needs administrator rights to create the TUN adapter.
 
